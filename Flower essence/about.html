@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower Essence - About Us</title>
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="about.css">
+</head>
+
+<body>
+    <header>
+        <nav id="navbar">
+            <div class="nav-container">
+                <h1 class="logo">Flower Essence</h1>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Banner -->
+        <section class="about-hero">
+            <video class="hero-video-bg" autoplay loop muted playsinline>
+                <source src="Lilies.mp4" type="video/mp4">
+            </video>
+            <div class="hero-content">
+                <h1>Our Story</h1>
+                <p>Rooted in passion, blooming with purpose.</p>
+            </div>
+        </section>
+
+        <!-- Brand Story -->
+        <section class="story-section">
+            <div class="story-text">
+                <h2>The Essence of Nature</h2>
+                <p>Flower Essence is a portfolio project showcasing the beauty and symbolism of flowers. This website
+                    serves as an educational resource, providing information on various flowers, their origins,
+                    meanings, and care tips. Built with modern web technologies, it's designed to be responsive,
+                    accessible, and easy to extend for future features like user interactions or backend integration.
+                </p>
+                <p>Flower Essence is more than just a portfolio—it's a sanctuary for those who find peace and
+                    inspiration in nature's delicate creations. We believe that every flower tells a unique story,
+                    carrying meanings that transcend languages and cultures.</p>
+                <p>The purpose of this site is to inspire appreciation for nature's blooms, offering a serene digital
+                    space for flower enthusiasts. Our journey began with a simple desire: to create a digital greenhouse
+                    where the beauty, symbolism, and science of botany could be explored effortlessly. Today, we are
+                    proud to offer an educational resource and a visual retreat for flower enthusiasts worldwide.</p>
+            </div>
+            <div class="story-image">
+                <img src="LILY.jpeg" alt="Beautiful Lily">
+            </div>
+        </section>
+
+        <!-- Core Values -->
+        <section class="values-section">
+            <div class="values-container">
+                <div class="values-header">
+                    <h2>Our Core Values</h2>
+                </div>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">🌱</div>
+                        <h3>Growth</h3>
+                        <p>Just like the plants we admire, we are committed to continuous learning, growing our
+                            knowledge, and sharing it with our community.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">✨</div>
+                        <h3>Elegance</h3>
+                        <p>We strive to present information in a way that reflects the natural elegance and breathtaking
+                            aesthetics of the flowers we feature.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🌍</div>
+                        <h3>Sustainability</h3>
+                        <p>We advocate for an appreciation of nature that encourages preservation, mindful cultivation,
+                            and environmental respect.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Flower Essence. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+                <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth reveal animation on scroll
+        document.addEventListener("DOMContentLoaded", () => {
+            const cards = document.querySelectorAll(".value-card");
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = "translateY(0)";
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            cards.forEach((card, index) => {
+                card.style.opacity = 0;
+                card.style.transform = "translateY(30px)";
+                card.style.transition = `all 0.6s cubic-bezier(0.4, 0, 0.2, 1) ${index * 0.1}s`;
+                observer.observe(card);
+            });
+        });
+    </script>
+    <!-- Floating Social Button -->
+    <a href="https://www.facebook.com/" target="_blank" class="social-floating-btn facebook-btn"
+        aria-label="Follow us on Facebook">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+        </svg>
+    </a>
+    <a href="https://www.instagram.com/" target="_blank" class="social-floating-btn instagram-btn"
+        aria-label="Follow us on Instagram">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm3.975-9.658a1.44 1.44 0 100-2.88 1.44 1.44 0 000 2.88z" />
+        </svg>
+    </a>
+</body>
+
+</html>

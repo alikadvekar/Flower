@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower Essence - Gallery</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ================= RESET ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffe6f2;
+            overflow-x: hidden;
+        }
+
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -10;
+            opacity: 0.6;
+            /* Softly blends with the background to remain readable */
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            color: #ffffff;
+            background: linear-gradient(135deg, #ff7eb3, #ff758c);
+            text-decoration: none;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            transition: width 0.4s ease;
+            z-index: -1;
+            border-radius: 30px;
+        }
+
+        .cta-button:hover::before {
+            width: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 117, 140, 0.6);
+            color: #ffffff;
+        }
+
+        /* ================= PREMIUM NAVBAR ================= */
+        #navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            /* Glassmorphism background */
+            backdrop-filter: blur(12px);
+            /* Blurred backdrop */
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            /* Soft shadow */
+            padding: 15px 0;
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            /* Better spacing */
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6b5b95, #ff7eb3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+            /* Wider gap between links */
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a4a4a;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: color 0.3s ease;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(135deg, #ff7eb3, #ff758c);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover {
+            color: #ff758c;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        main {
+            padding-top: 100px;
+        }
+
+        /* ================= SECTION COMMON ================= */
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #6b5b95;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+
+        /* ================= GALLERY ================= */
+        .gallery-section {
+            padding: 80px 0;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+
+        .flower-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .flower-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: .3s;
+        }
+
+        .flower-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .flower-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .flower-card-content {
+            padding: 20px;
+        }
+
+        .flower-card h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 10px;
+        }
+
+        /* ================= BLOG ================= */
+        .blog-section {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .blog-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .blog-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .blog-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .blog-content {
+            padding: 20px;
+        }
+
+        .blog-content h3 {
+            margin-bottom: 10px;
+        }
+
+        .blog-content p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .blog-content a {
+            display: inline-block;
+            margin-top: 15px;
+            background: #00c6ff;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: #f8e1e7;
+            padding: 30px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media screen and (max-width: 768px) {
+
+            /* Mobile specific adjustments for the premium navbar */
+            .nav-container {
+                flex-direction: column;
+                padding: 15px 20px;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .logo {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            /* Fluid grid handles layout automatically */
+        }
+
+        @media screen and (max-width: 480px) {
+            .nav-links a {
+                font-size: 0.9rem;
+            }
+
+            .filters input {
+                width: 100%;
+            }
+
+            /* Fluid grid handles layout automatically */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Video -->
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="Lilies.mp4" type="video/mp4">
+    </video>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <h1 class="logo">Flower Essence</h1>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- ================= GALLERY ================= -->
+        <section id="gallery" class="gallery-section">
+            <div class="container">
+
+                <h2 class="section-title">Our Flower Collection</h2>
+                <p class="section-subtitle">Explore flowers from around the world</p>
+
+                <div class="filters">
+                    <input type="text" id="searchInput" placeholder="Search flowers...">
+                </div>
+
+                <div class="flower-grid">
+
+                    <div class="flower-card" data-name="rose" data-category="rose">
+                        <img src="ROSES.jpeg" alt="Rose">
+                        <div class="flower-card-content">
+                            <h3>Rose</h3>
+                            <p>Symbol of love and passion.</p>
+                            <a href="infromtion.html#rose" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="tulip" data-category="seasonal">
+                        <img src="LILY.jpeg" alt="Lily">
+                        <div class="flower-card-content">
+                            <h3>Lilies</h3>
+                            <p>Known for their purity and innocence.</p>
+                            <a href="infromtion.html#lilies" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="sunflower" data-category="seasonal">
+                        <img src="SUNFLOWER.jpeg" alt="Sunflower">
+                        <div class="flower-card-content">
+                            <h3>Sunflower</h3>
+                            <p>Symbol of happiness and positivity.</p>
+                            <a href="infromtion.html#sunflower" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="marigold" data-category="rose">
+                        <img src="MARIGOLD.jpeg" alt="Marigold">
+                        <div class="flower-card-content">
+                            <h3>Marigold</h3>
+                            <p>Symbol of light and positivity.</p>
+                            <a href="infromtion.html#marigold" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="jasmine" data-category="seasonal">
+                        <img src="JASMINE.jpeg" alt="Jasmine">
+                        <div class="flower-card-content">
+                            <h3>Jasmine</h3>
+                            <p>Known for purity and spiritual significance.</p>
+                            <a href="infromtion.html#jasmine" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="cosmos" data-category="seasonal">
+                        <img src="COSMOS FLOWER.jpeg" alt="Cosmos">
+                        <div class="flower-card-content">
+                            <h3>Cosmos Flower</h3>
+                            <p>Symbolizes harmony and balance.</p>
+                            <a href="infromtion.html#cosmos" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="bougainvillea" data-category="rose">
+                        <img src="BOUGAINVILLEA FLOWERS.jpeg" alt="Bougainvillea">
+                        <div class="flower-card-content">
+                            <h3>Bougainvillea Flower</h3>
+                            <p>Symbol of beauty and passion.</p>
+                            <a href="infromtion.html#bougainvillea" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="tulip" data-category="seasonal">
+                        <img src="TULIP.jpeg" alt="Tulip">
+                        <div class="flower-card-content">
+                            <h3>Tulip</h3>
+                            <p>Symbolizes perfection and deep love.</p>
+                            <a href="infromtion.html#tulip" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="allamanda" data-category="seasonal">
+                        <img src="ALLAMANDA FLOWERS.jpeg" alt="Allamanda">
+                        <div class="flower-card-content">
+                            <h3>Allamanda Flowers</h3>
+                            <p>Symbol of happiness and positivity.</p>
+                            <a href="infromtion.html#allamanda" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+                    <div class="flower-card" data-name="lotus" data-category="rose">
+                        <img src="LOTUS.jpeg" alt="Lotus">
+                        <div class="flower-card-content">
+                            <h3>Lotus</h3>
+                            <p>Symbolizes purity and enlightenment.</p>
+                            <a href="infromtion.html#lotus" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="hibiscus" data-category="seasonal">
+                        <img src="HIBISCUS.jpeg" alt="Hibiscus">
+                        <div class="flower-card-content">
+                            <h3>Hibiscus</h3>
+                            <p>Known for their delicate beauty.</p>
+                            <a href="infromtion.html#hibiscus" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="daisy" data-category="seasonal">
+                        <img src="DAISY.jpeg" alt="Daisy">
+                        <div class="flower-card-content">
+                            <h3>Daisy</h3>
+                            <p>Known for their simplicity and new beginnings.</p>
+                            <a href="infromtion.html#daisy" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+                    <div class="flower-card" data-name="violet" data-category="rose">
+                        <img src="VOILET.jpeg" alt="Violet">
+                        <div class="flower-card-content">
+                            <h3>Violet</h3>
+                            <p>Symbolizes humility and modesty.</p>
+                            <a href="infromtion.html#violet" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="poppy" data-category="seasonal">
+                        <img src="POPPY.jpeg" alt="Poppy">
+                        <div class="flower-card-content">
+                            <h3>Poppy</h3>
+                            <p>Symbolizes sleep and peaceful death.</p>
+                            <a href="infromtion.html#poppy" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="bearded iris" data-category="seasonal">
+                        <img src="IRIS x GERMANICA.jpeg" alt="Iris">
+                        <div class="flower-card-content">
+                            <h3>Bearded Iris</h3>
+                            <p>Symbolizes faith and wisdom.</p>
+                            <a href="infromtion.html#iris" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+                    <div class="flower-card" data-name="zinnia elegans" data-category="rose">
+                        <img src="ZINNIA ELEGANS.jpeg" alt="Zinnia">
+                        <div class="flower-card-content">
+                            <h3>Zinnia Elegans</h3>
+                            <p>Symbolizes longevity and elegance.</p>
+                            <a href="infromtion.html#zinnia" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="tuberous begonia" data-category="seasonal">
+                        <img src="BEGONIA x TUBERHYBRIDA.jpeg" alt="Begonia">
+                        <div class="flower-card-content">
+                            <h3>Tuberous Begonia</h3>
+                            <p>Represents deep gratitude and individuality.</p>
+                            <a href="infromtion.html#begonia" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="carnation" data-category="seasonal">
+                        <img src="CARNATIONS.jpeg" alt="Carnation">
+                        <div class="flower-card-content">
+                            <h3>Carnation</h3>
+                            <p>Symbolizes fascination and admiration.</p>
+                            <a href="infromtion.html#carnation" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+                    <div class="flower-card" data-name="petunia" data-category="rose">
+                        <img src="PETUNIA x HYBRIDA.jpeg" alt="Petunia">
+                        <div class="flower-card-content">
+                            <h3>Petunia </h3>
+                            <p>Symbolizing anger and hope.</p>
+                            <a href="infromtion.html#petunia" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="aster" data-category="seasonal">
+                        <img src="ASTER.jpeg" alt="Aster">
+                        <div class="flower-card-content">
+                            <h3>Aster</h3>
+                            <p>Represents wisdom and patience.</p>
+                            <a href="infromtion.html#aster" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="geranium" data-category="seasonal">
+                        <img src="PELARGONIUM x HORTORUM.jpeg" alt="Geranium">
+                        <div class="flower-card-content">
+                            <h3>Geranium</h3>
+                            <p>Symbolizes good health.</p>
+                            <a href="infromtion.html#geranium" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+                    <div class="flower-card" data-name="chrysanthemum" data-category="rose">
+                        <img src="CHRYSANTHEMUM.jpeg" alt="Chrysanthemum">
+                        <div class="flower-card-content">
+                            <h3>Chrysanthemum</h3>
+                            <p>Symbolizes fidelity and longevity.</p>
+                            <a href="infromtion.html#chrysanthemum" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="garden phlox" data-category="seasonal">
+                        <img src="PHLOX PANICULATA.jpeg" alt="Phlox">
+                        <div class="flower-card-content">
+                            <h3>Garden Phlox</h3>
+                            <p>Symbolizing unity and togetherness.</p>
+                            <a href="infromtion.html#phlox" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="lavender" data-category="seasonal">
+                        <img src="LAVANDULA ANGUSTIFOLIA.jpeg" alt="Lavender">
+                        <div class="flower-card-content">
+                            <h3>Lavender </h3>
+                            <p>Symbolizes serenity and calmness.</p>
+                            <a href="infromtion.html#lavender" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+                    <div class="flower-card" data-name="viola" data-category="rose">
+                        <img src="VIOLA.jpeg" alt="Viola">
+                        <div class="flower-card-content">
+                            <h3>Viola</h3>
+                            <p>Symbol of modesty and faithfulness.</p>
+                            <a href="infromtion.html#viola_ros" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="anemone" data-category="seasonal">
+                        <img src="ANEMONE CORONARIA.jpeg" alt="Anemone">
+                        <div class="flower-card-content">
+                            <h3>Anemone</h3>
+                            <p>Symbolizes anticipation and new beginnings.</p>
+                            <a href="infromtion.html#anemone" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="cactus flower" data-category="seasonal">
+                        <img src="CACTUS FLOWER.jpeg" alt="Cactus">
+                        <div class="flower-card-content">
+                            <h3>Cactus Flower</h3>
+                            <p>Symbolizes endurance and unconditional love.</p>
+                            <a href="infromtion.html#cactus" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+                    <div class="flower-card" data-name="hydrangea" data-category="rose">
+                        <img src="HYDRANGEA.jpeg" alt="Hydrangea">
+                        <div class="flower-card-content">
+                            <h3>Hydrangea</h3>
+                            <p>Symbolizes understanding and empathy.</p>
+                            <a href="infromtion.html#hydrangea" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="nasturtium" data-category="seasonal">
+                        <img src="NASTURTIUM.jpeg" alt="Nasturtium">
+                        <div class="flower-card-content">
+                            <h3>Nasturtium</h3>
+                            <p>Symbolizes patriotism and conquest.</p>
+                            <a href="infromtion.html#nasturtium" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="peony" data-category="seasonal">
+                        <img src="PAEONIA.jpeg" alt="Peony">
+                        <div class="flower-card-content">
+                            <h3>Peony</h3>
+                            <p>Symbolizes romanceand good fortune.</p>
+                            <a href="infromtion.html#peony" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+                    <div class="flower-card" data-name="gladiolus" data-category="rose">
+                        <img src="GLADIOLUS.jpg" alt="Gladiolus">
+                        <div class="flower-card-content">
+                            <h3>Gladiolus</h3>
+                            <p>Symbolizes strength of character.</p>
+                            <a href="infromtion.html#gladiolus" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="flower-card" data-name="ranunculus" data-category="seasonal">
+                        <img src="RANUNCULUS.jpg" alt="Ranunculus">
+                        <div class="flower-card-content">
+                            <h3>Ranunculus</h3>
+                            <p>Symbolizes charm and attractiveness.</p>
+                            <a href="infromtion.html#ranunculus" class="cta-button">Read More</a>
+                        </div>
+                    </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Flower Essence. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+                <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= SCRIPT ================= -->
+    <script>
+        const searchInput = document.getElementById("searchInput");
+        const cards = document.querySelectorAll(".flower-card");
+
+        searchInput.addEventListener("input", function () {
+            const searchValue = searchInput.value.toLowerCase().trim();
+
+            cards.forEach(card => {
+                const title = card.querySelector("h3").textContent.toLowerCase();
+
+                if (title.includes(searchValue)) {
+                    card.style.display = "";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    </script>
+
+
+</body>
+
+</html>

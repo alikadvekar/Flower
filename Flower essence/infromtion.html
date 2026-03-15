@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower Information - Flower Essence</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -10;
+            opacity: 0.6;
+        }
+
+        .info-container {
+            max-width: 800px;
+            margin: 120px auto 50px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .info-image {
+            width: 100%;
+            max-width: 400px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .flower-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #6b5b95;
+            margin-bottom: 20px;
+        }
+
+        .flower-description {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            color: #6b5b95;
+            background: transparent;
+            border: 2px solid #6b5b95;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #6b5b95;
+            color: rgb(254, 254, 254);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(107, 91, 149, 0.3);
+        }
+
+        /* ================= PREMIUM NAVBAR ================= */
+        #navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            /* Glassmorphism background */
+            backdrop-filter: blur(12px);
+            /* Blurred backdrop */
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            /* Soft shadow */
+            padding: 15px 0;
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            /* Better spacing */
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6b5b95, #ff7eb3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+            /* Wider gap between links */
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a4a4a;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: color 0.3s ease;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(135deg, #ff7eb3, #ff758c);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover {
+            color: #ff758c;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile specific adjustments for the premium navbar */
+        @media screen and (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                padding: 15px 20px;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Video -->
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="Lilies.mp4" type="video/mp4">
+    </video>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <h1 class="logo">Flower Essence</h1>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="info-container">
+        <img src="LANTANA FLOWERS.jpeg" alt="Lantana Flowers" class="info-image">
+        <h2 class="flower-title">Lantana Flowers</h2>
+        <p class="flower-description">
+            Lantana is a genus of about 150 species of perennial flowering plants in the
+            verbena family, Verbenaceae. They are native to tropical regions of the Americas and
+            Africa but exist as an introduced species in numerous areas. They feature beautiful
+            , multi-colored clusters of small, brightly colored flowers that attract butterflies and
+            hummingbirds.
+        </p>
+
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 1. Rose -->
+    <div class="info-container" id="rose">
+        <img src="ROSES.jpeg" alt="Rose" class="info-image">
+        <h2 class="flower-title">Rose</h2>
+        <p class="flower-description">
+            A rose is either a woody perennial flowering plant of the genus Rosa, in the family Rosaceae, or the flower
+            it bears. Roses are universally known as the symbol of deep love, passion, and romance. Their intricate
+            petals and sweet fragrance have made them a staple in gardens and bouquets worldwide.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 2. Lilies -->
+    <div class="info-container" id="lilies">
+        <img src="LILY.jpeg" alt="Lily" class="info-image">
+        <h2 class="flower-title">Lilies</h2>
+        <p class="flower-description">
+            Lilies are a group of flowering plants which are important in culture and literature in much of the world.
+            Most species are native to the temperate northern hemisphere. They are renowned for their striking,
+            prominent flowers and are strongly associated with purity, innocence, and rebirth.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 3. Sunflower -->
+    <div class="info-container" id="sunflower">
+        <img src="SUNFLOWER.jpeg" alt="Sunflower" class="info-image">
+        <h2 class="flower-title">Sunflower</h2>
+        <p class="flower-description">
+            Helianthus is a genus comprising about 70 species of annual and perennial flowering plants in the daisy
+            family Asteraceae. Sunflowers are famous for their large, bright yellow faces that follow the sun. They
+            symbolize unwavering faith, unconditional love, and pure happiness.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 4. Marigold -->
+    <div class="info-container" id="marigold">
+        <img src="MARIGOLD.jpeg" alt="Marigold" class="info-image">
+        <h2 class="flower-title">Marigold</h2>
+        <p class="flower-description">
+            Tagetes is a genus of annual or perennial, mostly herbaceous plants in the sunflower family (Asteraceae).
+            Native to the Americas, marigolds offer vibrant gold, copper, and brass colors. They are widely considered
+            to symbolize light, positive energy, and the warmth of the rising sun.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 5. Jasmine -->
+    <div class="info-container" id="jasmine">
+        <img src="JASMINE.jpeg" alt="Jasmine" class="info-image">
+        <h2 class="flower-title">Jasmine</h2>
+        <p class="flower-description">
+            Jasmine is a genus of shrubs and vines in the olive family (Oleaceae). It contains around 200 species native
+            to tropical and warm temperate regions of Eurasia and Oceania. Famous for its intense, sweet fragrance,
+            jasmine is deeply tied to spiritual significance, purity, and sensuality.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 6. Cosmos Flower -->
+    <div class="info-container" id="cosmos">
+        <img src="COSMOS FLOWER.jpeg" alt="Cosmos Flower" class="info-image">
+        <h2 class="flower-title">Cosmos Flower</h2>
+        <p class="flower-description">
+            Cosmos are herbaceous perennial or annual plants growing up to 2m tall. The leaves are simple, pinnate, or
+            bipinnate. Their beautifully orderly petals earn them their name, which comes from the Greek word for order
+            and harmony. They symbolize balance, tranquility, and innocence.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 7. Bougainvillea -->
+    <div class="info-container" id="bougainvillea">
+        <img src="BOUGAINVILLEA FLOWERS.jpeg" alt="Bougainvillea" class="info-image">
+        <h2 class="flower-title">Bougainvillea Flower</h2>
+        <p class="flower-description">
+            Bougainvillea is a genus of thorny ornamental vines, bushes, and trees. The actual flower of the plant is
+            small and generally white, but each cluster of three flowers is surrounded by three or six bracts with
+            bright, striking colors. They symbolize passion, beauty, and a welcoming presence.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 8. Tulip -->
+    <div class="info-container" id="tulip">
+        <img src="TULIP.jpeg" alt="Tulip" class="info-image">
+        <h2 class="flower-title">Tulip</h2>
+        <p class="flower-description">
+            Tulips are a genus of spring-blooming perennial herbaceous bulbiferous geophytes (having bulbs as storage
+            organs). The large, striking, and vibrant flowers usually bloom in bright colors. They represent perfect and
+            deep love, often given to partners, children, and parents.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 9. Allamanda -->
+    <div class="info-container" id="allamanda">
+        <img src="ALLAMANDA FLOWERS.jpeg" alt="Allamanda Flowers" class="info-image">
+        <h2 class="flower-title">Allamanda Flowers</h2>
+        <p class="flower-description">
+            Allamanda is a genus of flowering plants in the dogbane family, Apocynaceae. They are native to the
+            Americas, where they are distributed from Mexico to Argentina. Featuring bright, trumpet-shaped yellowish
+            flowers, they are considered a radiant symbol of pure joy, happiness, and positivity.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 10. Lotus -->
+    <div class="info-container" id="lotus">
+        <img src="LOTUS.jpeg" alt="Lotus" class="info-image">
+        <h2 class="flower-title">Lotus</h2>
+        <p class="flower-description">
+            Nelumbo nucifera, also known as Indian lotus, is one of two extant species of aquatic plant in the family
+            Nelumbonaceae. Because it emerges beautifully unblemished from muddy waters, it is seen across Eastern
+            cultures as a profound symbol of purity, enlightenment, and divine rebirth.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 11. Hibiscus -->
+    <div class="info-container" id="hibiscus">
+        <img src="HIBISCUS.jpeg" alt="Hibiscus" class="info-image">
+        <h2 class="flower-title">Hibiscus</h2>
+        <p class="flower-description">
+            Hibiscus is a genus of flowering plants in the mallow family, Malvaceae. The genus is quite large,
+            comprising several hundred species native to warm temperate, subtropical, and tropical regions. They feature
+            large, prominent flowers and are recognized for their delicate, striking beauty.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 12. Daisy -->
+    <div class="info-container" id="daisy">
+        <img src="DAISY.jpeg" alt="Daisy" class="info-image">
+        <h2 class="flower-title">Daisy</h2>
+        <p class="flower-description">
+            Bellis perennis, the daisy, is a common European species of the family Asteraceae. Typically closing their
+            petals at night and opening to the sun in the morning, daisies are closely tied to the idea of innocent joy,
+            simplicity, completely new beginnings, and cheerful radiance.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 13. Violet -->
+    <div class="info-container" id="violet">
+        <img src="VOILET.jpeg" alt="Violet" class="info-image">
+        <h2 class="flower-title">Violet</h2>
+        <p class="flower-description">
+            Viola is a genus of flowering plants in the violet family Violaceae. These small, deeply colored purple/blue
+            woodland flowers thrive in the gentle shade. Because of their modest growth habit and sweet scent, they have
+            historically symbolized deep humility, modesty, and delicate grace.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 14. Poppy -->
+    <div class="info-container" id="poppy">
+        <img src="POPPY.jpeg" alt="Poppy" class="info-image">
+        <h2 class="flower-title">Poppy</h2>
+        <p class="flower-description">
+            A poppy is a flowering plant in the subfamily Papaveroideae of the family Papaveraceae. Famous for their
+            fragile, bright red, crepe-paper-like petals, poppies have a long history of symbolism ranging from restful
+            sleep to peace, and are a well-known symbol of remembrance.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 15. Bearded Iris -->
+    <div class="info-container" id="iris">
+        <img src="IRIS x GERMANICA.jpeg" alt="Bearded Iris" class="info-image">
+        <h2 class="flower-title">Bearded Iris</h2>
+        <p class="flower-description">
+            Iris germanica is the accepted name for a species of flowering plants in the family Iridaceae commonly known
+            as the bearded iris. With their upright, sword-like leaves and striking intricate petals, they convey deep
+            symbolism of courage, faith, unwavering hope, and profound wisdom.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 16. Zinnia Elegans -->
+    <div class="info-container" id="zinnia">
+        <img src="ZINNIA ELEGANS.jpeg" alt="Zinnia Elegans" class="info-image">
+        <h2 class="flower-title">Zinnia Elegans</h2>
+        <p class="flower-description">
+            Zinnia elegans is an annual flowering plant in the family Asteraceae. Native to Mexico, these incredibly
+            tough flowers bloom brilliantly from high summer until frost. Because of their impressive endurance and
+            lasting blooms, they symbolize endurance, lasting affection, and elegance.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 17. Tuberous Begonia -->
+    <div class="info-container" id="begonia">
+        <img src="BEGONIA x TUBERHYBRIDA.jpeg" alt="Tuberous Begonia" class="info-image">
+        <h2 class="flower-title">Tuberous Begonia</h2>
+        <p class="flower-description">
+            Tuberous begonias (Begonia x tuberhybrida) are a group of Begonia cultivars known for their spectacular,
+            large, and vividly colored blooms. They thrive in partial shade and are uniquely asymmetrical in their leaf
+            structure, symbolizing a sense of individuality, caution, and deep gratitude.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 18. Carnation -->
+    <div class="info-container" id="carnation">
+        <img src="CARNATIONS.jpeg" alt="Carnation" class="info-image">
+        <h2 class="flower-title">Carnation</h2>
+        <p class="flower-description">
+            Dianthus caryophyllus, commonly known as the carnation or clove pink, is a species of Dianthus. Known for
+            their distinctly ruffled petals and spicy, clove-like fragrance, they are one of the most historically
+            significant flowers, representing fascination, distinction, and strong admiration.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 19. Petunia -->
+    <div class="info-container" id="petunia">
+        <img src="PETUNIA x HYBRIDA.jpeg" alt="Petunia" class="info-image">
+        <h2 class="flower-title">Petunia</h2>
+        <p class="flower-description">
+            Petunia is genus of 20 species of flowering plants of South American origin. Known for their prolific,
+            trumpet-shaped blooms that explode in color all through the summer, they have a somewhat dual
+            symbolism—representing both deep resentment or anger, and a comforting sense of hope.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 20. Aster -->
+    <div class="info-container" id="aster">
+        <img src="ASTER.jpeg" alt="Aster" class="info-image">
+        <h2 class="flower-title">Aster</h2>
+        <p class="flower-description">
+            Aster is a genus of perennial flowering plants in the family Asteraceae. Its name is derived from the Greek
+            word for "star" due to the shape of the flower head. Blooming vividly through autumn when other flowers
+            begin to fade, asters are considered powerful symbols of patience, elegance, and deep-rooted wisdom.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 21. Geranium -->
+    <div class="info-container" id="geranium">
+        <img src="PELARGONIUM x HORTORUM.jpeg" alt="Geranium" class="info-image">
+        <h2 class="flower-title">Geranium</h2>
+        <p class="flower-description">
+            Pelargonium is a genus of flowering plants which includes about 280 species of perennials, succulents, and
+            shrubs, commonly known as geraniums. These dependable, hardy flowers are a favorite in window boxes and
+            gardens worldwide, widely symbolizing good health, true friendship, and positivity.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 22. Chrysanthemum -->
+    <div class="info-container" id="chrysanthemum">
+        <img src="CHRYSANTHEMUM.jpeg" alt="Chrysanthemum" class="info-image">
+        <h2 class="flower-title">Chrysanthemum</h2>
+        <p class="flower-description">
+            Chrysanthemums, sometimes called mums or chrysanths, are flowering plants of the genus Chrysanthemum in the
+            family Asteraceae. Native to East Asia, they hold immense cultural importance. By blooming joyfully even as
+            winter approaches, they are powerful symbols of longevity, fidelity, joy, and optimism.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 23. Garden Phlox -->
+    <div class="info-container" id="phlox">
+        <img src="PHLOX PANICULATA.jpeg" alt="Garden Phlox" class="info-image">
+        <h2 class="flower-title">Garden Phlox</h2>
+        <p class="flower-description">
+            Phlox paniculata is an upright, herbaceous perennial native to North America. It produces large, stunning
+            billows of fragrant blossoms across mid-to-late summer. Because of the way their vibrant flowers grow
+            closely and densely together, they strongly symbolize unity, harmony, and sweet togetherness.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 24. Lavender -->
+    <div class="info-container" id="lavender">
+        <img src="LAVANDULA ANGUSTIFOLIA.jpeg" alt="Lavender" class="info-image">
+        <h2 class="flower-title">Lavender</h2>
+        <p class="flower-description">
+            Lavandula (common name lavender) is a genus of 47 known species of flowering plants in the mint family,
+            Lamiaceae. The delicate purple spikes are legendary for their distinctive, soothing aroma. Used for
+            centuries to promote calmness and sleep, they perfectly symbolize profound purity, silence, and serene
+            devotion.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 25. Viola -->
+    <div class="info-container" id="viola_ros">
+        <img src="VIOLA.jpeg" alt="Viola" class="info-image">
+        <h2 class="flower-title">Viola</h2>
+        <p class="flower-description">
+            Violas are a large genus in the family Violaceae, including pansies and sweet violets. Recognizable by their
+            delicate, uniquely shaped, multi-colored faces, they often bloom fiercely even in cool weather. They are
+            considered universally as sweet symbols of modesty, faithfulness, innocence, and delicate grace.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 26. Anemone -->
+    <div class="info-container" id="anemone">
+        <img src="ANEMONE CORONARIA.jpeg" alt="Anemone" class="info-image">
+        <h2 class="flower-title">Anemone</h2>
+        <p class="flower-description">
+            Anemone is a genus of flowering plants in the buttercup family Ranunculaceae. The name comes from the Greek
+            word for wind, giving them the nickname "windflowers" because their delicate petals easily blow open. They
+            gracefully symbolize fragile anticipation, the fading of hope, and fresh new beginnings.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 27. Cactus Flower -->
+    <div class="info-container" id="cactus">
+        <img src="CACTUS FLOWER.jpeg" alt="Cactus Flower" class="info-image">
+        <h2 class="flower-title">Cactus Flower</h2>
+        <p class="flower-description">
+            A cactus is a member of the plant family Cactaceae, comprising about 127 genera. When they are finally ready
+            to bloom against the tremendously harsh backdrops of arid deserts, the resulting blossoms are spectacularly
+            brilliant and surprising. They are deep symbols of immense endurance, persistence, and unconditional love.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 28. Hydrangea -->
+    <div class="info-container" id="hydrangea">
+        <img src="HYDRANGEA.jpeg" alt="Hydrangea" class="info-image">
+        <h2 class="flower-title">Hydrangea</h2>
+        <p class="flower-description">
+            Hydrangea is a genus of over 70 species of flowering plants native to Asia and the Americas. They are
+            beloved for producing massive, lavish, snow-ball-shaped flower heads that can famously change color based on
+            the soil's pH levels. They symbolize sincere emotion, profound empathy, deep understanding, and heartfelt
+            apology.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 29. Nasturtium -->
+    <div class="info-container" id="nasturtium">
+        <img src="NASTURTIUM.jpeg" alt="Nasturtium" class="info-image">
+        <h2 class="flower-title">Nasturtium</h2>
+        <p class="flower-description">
+            Tropaeolum, commonly known as nasturtium, is a genus of roughly 80 species of annual and perennial
+            herbaceous flowering plants. Not only do they boast incredibly brilliant jewel-toned flowers, but their
+            petals and circular leaves are completely edible with a peppery kick! They traditionally symbolize bold
+            patriotism and a spirit of conquest.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 30. Peony -->
+    <div class="info-container" id="peony">
+        <img src="PAEONIA.jpeg" alt="Peony" class="info-image">
+        <h2 class="flower-title">Peony</h2>
+        <p class="flower-description">
+            The peony or paeony is a flowering plant in the genus Paeonia. Highly sought after for weddings and high-end
+            events, these incredibly lush, wildly romantic, full-bodied blooms command any room they are in. They are
+            deeply honored symbols of a happy marriage, magnificent romance, prosperity, and exceptionally good fortune.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 31. Gladiolus -->
+    <div class="info-container" id="gladiolus">
+        <img src="GLADIOLUS.jpg" alt="Gladiolus" class="info-image">
+        <h2 class="flower-title">Gladiolus</h2>
+        <p class="flower-description">
+            Gladiolus is a genus of perennial cormous flowering plants in the iris family. Its name means "sword" in
+            Latin, referring to its dramatically tall, sharp, upward-thrusting stalks coated in large, ruffled blooms.
+            Because of their impressive, spear-like stature, they are iconic symbols of tremendous strength, honor, and
+            moral character.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+
+    <!-- 32. Ranunculus -->
+    <div class="info-container" id="ranunculus">
+        <img src="RANUNCULUS.jpg" alt="Ranunculus" class="info-image">
+        <h2 class="flower-title">Ranunculus</h2>
+        <p class="flower-description">
+            Ranunculus is a large genus of about 600 species of plants in the Ranunculaceae family. These flowers
+            display an impossibly tight, perfectly symmetrical spiral of incredibly delicate, tissue-paper-thin petals.
+            They are beloved around the world and universally seen to signify radiant charm, flawless beauty, and
+            extraordinary attractiveness.
+        </p>
+        <div class="action-buttons">
+            <a href="gallery.html" class="back-button">← Back to Gallery</a>
+            <a href="homepage.html" class="cta-button">Buy Seeds/Plant</a>
+        </div>
+    </div>
+    <!-- Floating Social Button -->
+    <a href="https://www.facebook.com/" target="_blank" class="social-floating-btn facebook-btn"
+        aria-label="Follow us on Facebook">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+        </svg>
+    </a>
+    <a href="https://www.instagram.com/" target="_blank" class="social-floating-btn instagram-btn"
+        aria-label="Follow us on Instagram">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm3.975-9.658a1.44 1.44 0 100-2.88 1.44 1.44 0 000 2.88z" />
+        </svg>
+    </a>
+</body>
+
+</html>
